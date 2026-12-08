@@ -535,13 +535,16 @@ def build():
     .sidebar-header {{ padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }}
     .brand {{ font-weight: 800; font-size: 16px; color: var(--accent); }}
     .progress-summary {{ font-size: 12px; color: var(--text-muted); margin-top: 2px; }}
-    .sidebar-footer {{ padding: 10px 12px; border-top: 1px solid var(--border); }}
-    .cross-link {{
-      display: block; text-align: center; padding: 9px 12px; border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #059669; font-weight: 700; font-size: 13px; text-decoration: none;
+    .sidebar-footer {{ padding: 10px 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }}
+    .course-nav-btn {{
+      display: flex; flex-direction: column; gap: 1px; padding: 8px 9px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;
     }}
-    [data-theme="dark"] .cross-link {{ color: #34d399; }}
+    .course-nav-btn.next {{ text-align: right; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #059669; }}
+    [data-theme="dark"] .course-nav-btn.next {{ color: #34d399; }}
+    .course-nav-btn .cn-dir {{ font-size: 10px; font-weight: 600; opacity: 0.8; }}
+    .course-nav-btn .cn-name {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 
     .search-box {{ padding: 10px 12px; border-bottom: 1px solid var(--border); }}
     .search-input {{
@@ -743,7 +746,14 @@ def build():
       {"".join(nav_items)}
     </nav>
     <div class="sidebar-footer">
-      <a class="cross-link" href="https://juim21.github.io/spring-core-lecture/" target="_blank" rel="noopener">🌱 스프링 핵심 원리 강의로 이동 →</a>
+      <a class="course-nav-btn prev" href="https://juim21.github.io/">
+        <span class="cn-dir">← 홈</span>
+        <span class="cn-name">🏠 전체 로드맵</span>
+      </a>
+      <a class="course-nav-btn next" href="https://juim21.github.io/spring-core-lecture/">
+        <span class="cn-dir">다음 코스 →</span>
+        <span class="cn-name">🌱 Spring 기본</span>
+      </a>
     </div>
   </aside>
 

@@ -156,13 +156,16 @@
     .sidebar-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
     .brand { font-weight: 800; font-size: 16px; color: var(--accent); }
     .progress-summary { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .sidebar-footer { padding: 10px 12px; border-top: 1px solid var(--border); }
-    .cross-link {
-      display: block; text-align: center; padding: 9px 12px; border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #059669; font-weight: 700; font-size: 13px; text-decoration: none;
+    .sidebar-footer { padding: 10px 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .course-nav-btn {
+      display: flex; flex-direction: column; gap: 1px; padding: 8px 9px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;
     }
-    [data-theme="dark"] .cross-link { color: #34d399; }
+    .course-nav-btn.next { text-align: right; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #059669; }
+    [data-theme="dark"] .course-nav-btn.next { color: #34d399; }
+    .course-nav-btn .cn-dir { font-size: 10px; font-weight: 600; opacity: 0.8; }
+    .course-nav-btn .cn-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .search-box { padding: 10px 12px; border-bottom: 1px solid var(--border); }
     .search-input {
@@ -364,7 +367,14 @@
       <button type="button" class="toc-item active" data-toc="intro" onclick="goChapter('intro'); closeDrawer();"><span class="toc-badge">🏠</span><span class="toc-text">강의 소개 &amp; 로드맵</span><span class="toc-check" data-check="intro"></span></button><button type="button" class="toc-item" data-toc="ch01" onclick="goChapter('ch01'); closeDrawer();"><span class="toc-badge">1강</span><span class="toc-text">클래스와 데이터</span><span class="toc-check" data-check="ch01"></span></button><button type="button" class="toc-item" data-toc="ch02" onclick="goChapter('ch02'); closeDrawer();"><span class="toc-badge">2강</span><span class="toc-text">기본형과 참조형</span><span class="toc-check" data-check="ch02"></span></button><button type="button" class="toc-item" data-toc="ch03" onclick="goChapter('ch03'); closeDrawer();"><span class="toc-badge">3강</span><span class="toc-text">객체 지향 프로그래밍</span><span class="toc-check" data-check="ch03"></span></button><button type="button" class="toc-item" data-toc="ch04" onclick="goChapter('ch04'); closeDrawer();"><span class="toc-badge">4강</span><span class="toc-text">생성자 (Constructor)</span><span class="toc-check" data-check="ch04"></span></button><button type="button" class="toc-item" data-toc="ch05" onclick="goChapter('ch05'); closeDrawer();"><span class="toc-badge">5강</span><span class="toc-text">패키지와 접근 제어자</span><span class="toc-check" data-check="ch05"></span></button><button type="button" class="toc-item" data-toc="ch06" onclick="goChapter('ch06'); closeDrawer();"><span class="toc-badge">6강</span><span class="toc-text">자바 메모리 구조와 static</span><span class="toc-check" data-check="ch06"></span></button><button type="button" class="toc-item" data-toc="ch07" onclick="goChapter('ch07'); closeDrawer();"><span class="toc-badge">7강</span><span class="toc-text">final과 불변</span><span class="toc-check" data-check="ch07"></span></button><button type="button" class="toc-item" data-toc="ch08" onclick="goChapter('ch08'); closeDrawer();"><span class="toc-badge">8강</span><span class="toc-text">상속 (extends &amp; super)</span><span class="toc-check" data-check="ch08"></span></button><button type="button" class="toc-item" data-toc="ch09" onclick="goChapter('ch09'); closeDrawer();"><span class="toc-badge">9강</span><span class="toc-text">다형성 1 - 기본</span><span class="toc-check" data-check="ch09"></span></button><button type="button" class="toc-item" data-toc="ch10" onclick="goChapter('ch10'); closeDrawer();"><span class="toc-badge">10강</span><span class="toc-text">다형성 2 - 추상과 인터페이스</span><span class="toc-check" data-check="ch10"></span></button><button type="button" class="toc-item" data-toc="ch11" onclick="goChapter('ch11'); closeDrawer();"><span class="toc-badge">11강</span><span class="toc-text">다형성과 좋은 설계 (OCP)</span><span class="toc-check" data-check="ch11"></span></button><button type="button" class="toc-item" data-toc="ch12" onclick="goChapter('ch12'); closeDrawer();"><span class="toc-badge">부록</span><span class="toc-text">종합 실습 &amp; 면접 Q&amp;A 15선</span><span class="toc-check" data-check="ch12"></span></button>
     </nav>
     <div class="sidebar-footer">
-      <a class="cross-link" href="https://juim21.github.io/spring-core-lecture/" target="_blank" rel="noopener">🌱 스프링 핵심 원리 강의로 이동 →</a>
+      <a class="course-nav-btn prev" href="https://juim21.github.io/">
+        <span class="cn-dir">← 홈</span>
+        <span class="cn-name">🏠 전체 로드맵</span>
+      </a>
+      <a class="course-nav-btn next" href="https://juim21.github.io/spring-core-lecture/">
+        <span class="cn-dir">다음 코스 →</span>
+        <span class="cn-name">🌱 Spring 기본</span>
+      </a>
     </div>
   </aside>
 
