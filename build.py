@@ -345,9 +345,9 @@ def build():
             )
         else:
             next_btn = (
-                f'<a class="nav-btn next spring-link-btn" href="https://juim21.github.io/spring-core-lecture/" target="_blank" rel="noopener">'
-                f'<span class="nav-dir">🌱 다음 코스 →</span>'
-                f'<span class="nav-title">스프링 핵심 원리 보러가기</span>'
+                f'<a class="nav-btn next" href="https://juim21.github.io/java-intermediate-lecture/">'
+                f'<span class="nav-dir">☕ 다음 코스 →</span>'
+                f'<span class="nav-title">실전 자바 중급편 보러가기</span>'
                 f'</a>'
             )
 
@@ -541,8 +541,8 @@ def build():
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
       text-decoration: none; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;
     }}
-    .course-nav-btn.next {{ text-align: right; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #059669; }}
-    [data-theme="dark"] .course-nav-btn.next {{ color: #34d399; }}
+    .course-nav-btn.next {{ text-align: right; background: rgba(79, 70, 229, 0.12); border-color: rgba(79, 70, 229, 0.35); color: #4f46e5; }}
+    [data-theme="dark"] .course-nav-btn.next {{ color: #818cf8; }}
     .course-nav-btn .cn-dir {{ font-size: 10px; font-weight: 600; opacity: 0.8; }}
     .course-nav-btn .cn-name {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 
